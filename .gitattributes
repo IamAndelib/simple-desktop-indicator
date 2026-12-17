@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Andelib Taref Ababa
+# SPDX-License-Identifier: CC0-1.0
+
+# The Python helpers only drive the test and media sessions; they are not
+# part of the widget. Leave them out of GitHub's language statistics.
+*.py linguist-detectable=false
