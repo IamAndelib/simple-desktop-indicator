@@ -45,6 +45,9 @@ Item {
     // Scrolling anywhere over the widget, as in Pager.
     WheelHandler {
         enabled: indicator.scrollable
+        // Qt's default takes only devices it labels a mouse, and on Wayland
+        // it labels none so: without this, scrolling does nothing.
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
 
         // Wheel movement not yet large enough for a step.
         property int pendingDelta: 0

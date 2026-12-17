@@ -126,7 +126,7 @@ Everything runs inside the `dev` distrobox; nothing is installed on the host.
 npm install                     # Prettier, the only Node tool
 npm run format                  # Prettier for JSON/Markdown/JS, qmlformat for QML
 npm run check                   # formatting and qmllint, fails on any warning
-npm test                        # unit, session and smoke tests (about 1 minute)
+npm test                        # unit, session, real-input and smoke tests (about 1 minute)
 scripts/dev-session.sh          # the widget in a private, headless Plasma test session
 scripts/media.sh                # the pictures and GIFs in media/, from the real widget
 scripts/screenshots.sh          # every look at every panel size, to build/screenshots/

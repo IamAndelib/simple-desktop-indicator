@@ -4,7 +4,8 @@
 #
 # Runs every automated test: the unit and view tests (tests/unit), the tests
 # against a real nested KWin (tests/session), then the smoke test that loads
-# the widget on a horizontal and a vertical panel.
+# the widget on a horizontal and a vertical panel. Real input goes through
+# KWin as well (tests/input).
 # Any warning from the widget's own files fails the run.
 
 set -euo pipefail
@@ -47,6 +48,14 @@ for wrap in true false; do
     run_checked env SDI_WRAP=$wrap scripts/dev-session.sh --outputs 2 -- \
         "$qmltestrunner" -input tests/session
 done
+
+# Real input through KWin, which Qt's test functions cannot imitate.
+rm -rf build/input
+mkdir -p build/input
+run_checked env QML_XHR_ALLOW_FILE_READ=1 QML_XHR_ALLOW_FILE_WRITE=1 SDI_WRAP=true scripts/dev-session.sh -- bash -c '
+    python3 scripts/lib/fake-input.py "$1" & helper=$!
+    trap "kill $helper 2>/dev/null || true" EXIT
+    "$2" -input tests/input' input build/input "$qmltestrunner"
 
 scripts/smoke-test.sh horizontal
 scripts/smoke-test.sh vertical
