@@ -1,0 +1,14 @@
+{
+  "name": "simple-desktop-indicator",
+  "private": true,
+  "description": "Development tooling for the Simple Desktop Indicator Plasma widget. Run inside the dev distrobox.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "format": "prettier --write . && scripts/qml.sh format",
+    "check": "prettier --check . && scripts/qml.sh check && scripts/qml.sh lint",
+    "test": "scripts/test.sh"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

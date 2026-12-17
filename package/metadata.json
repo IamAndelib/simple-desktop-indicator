@@ -1,0 +1,27 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "Andelib Taref Ababa"
+      }
+    ],
+    "BugReportUrl": "https://github.com/IamAndelib/simple-desktop-indicator/issues",
+    "Category": "Windows and Tasks",
+    "Description": "Shows which virtual desktop you are on, as numbers or dots",
+    "EnabledByDefault": true,
+    "Icon": "user-desktop",
+    "Id": "io.github.iamandelib.simpledesktopindicator",
+    "License": "GPL-2.0+",
+    "Name": "Simple Desktop Indicator",
+    "OtherContributors": [
+      {
+        "Name": "The Plasma Team",
+        "Task": "Pager, which this widget is based on"
+      }
+    ],
+    "Version": "1.0",
+    "Website": "https://github.com/IamAndelib/simple-desktop-indicator"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

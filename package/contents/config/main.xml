@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Andelib Taref Ababa
+
+    SPDX-License-Identifier: GPL-2.0-or-later
+-->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="indicatorStyle" type="Enum">
+      <label>How desktops are drawn: as numbers or as dots.</label>
+      <choices>
+        <choice name="Numbers"/>
+        <choice name="Dots"/>
+      </choices>
+      <default>0</default>
+    </entry>
+    <entry name="highlightShape" type="Enum">
+      <label>Shape behind the current desktop's number.</label>
+      <choices>
+        <choice name="Circle"/>
+        <choice name="Squircle"/>
+      </choices>
+      <default>0</default>
+    </entry>
+    <entry name="clickToSwitch" type="Bool">
+      <label>Whether clicking a desktop switches to it.</label>
+      <default>false</default>
+    </entry>
+    <entry name="scrollToSwitch" type="Bool">
+      <label>Whether scrolling over the widget switches desktops.</label>
+      <default>true</default>
+    </entry>
+    <entry name="showWithSingleDesktop" type="Bool">
+      <label>Whether the widget stays visible when there is only one desktop.</label>
+      <default>false</default>
+    </entry>
+  </group>
+</kcfg>

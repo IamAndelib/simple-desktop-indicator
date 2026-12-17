@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026 Andelib Taref Ababa
+# SPDX-License-Identifier: CC0-1.0
+#
+# Licences for files that cannot carry a comment header (REUSE 3.x, as KDE uses).
+version = 1
+
+[[annotations]]
+path = [
+    "package/metadata.json",
+    "package.json",
+    "package-lock.json",
+    ".prettierrc.json",
+    ".prettierignore",
+    ".gitignore",
+    ".qmlformat.ini",
+    ".contextProperties.ini",
+    "po/*.pot",
+    ".github/FUNDING.yml",
+]
+SPDX-FileCopyrightText = "2026 Andelib Taref Ababa"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["README.md", "media/**"]
+SPDX-FileCopyrightText = "2026 Andelib Taref Ababa"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

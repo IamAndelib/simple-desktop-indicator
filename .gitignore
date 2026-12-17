@@ -1,0 +1,10 @@
+# Build output
+build/
+*.plasmoid
+
+# Worktrees
+.worktrees/
+
+# Throwaway test sessions and tooling
+.dev/
+node_modules/
