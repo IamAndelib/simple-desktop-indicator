@@ -20,7 +20,7 @@
         "Task": "Pager, which this widget is based on"
       }
     ],
-    "Version": "1.1",
+    "Version": "1.2",
     "Website": "https://github.com/IamAndelib/simple-desktop-indicator"
   },
   "X-Plasma-API-Minimum-Version": "6.0"
