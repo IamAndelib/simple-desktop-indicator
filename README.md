@@ -93,7 +93,7 @@ From Plasma: right-click the panel, **Add or Manage Widgets…**, **Get New Widg
 From a file downloaded from the [releases](https://github.com/IamAndelib/simple-desktop-indicator/releases):
 
 ```sh
-kpackagetool6 --type Plasma/Applet --install simple-desktop-indicator-1.2.plasmoid
+kpackagetool6 --type Plasma/Applet --install simple-desktop-indicator-1.3.plasmoid
 # to update a copy installed this way to a newer file:
 kpackagetool6 --type Plasma/Applet --upgrade simple-desktop-indicator-<version>.plasmoid
 ```
