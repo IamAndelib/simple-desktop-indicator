@@ -6,7 +6,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 // Load and leak test, run by scripts/load-test.sh inside the nested KWin:
 // 10,000 desktop switches (half by scrolling), 500 desktops added and
-// removed, and 200 settings changes. After each batch it frees what QML no
+// removed, 200 settings changes, 1,500 tooltip hovers, 2,000 switches in the
+// Dots style and 600 windows opened and closed. After each batch it frees what QML no
 // longer uses and records the process's memory; memory must stay flat once
 // warmed up. Each "sample" and "result" line is one measurement for the report.
 // (Fedora hides console.log output, so these use console.info.)
@@ -38,6 +39,7 @@ TestCase {
         vertical: false
         indicatorStyle: 0
         circle: true
+        markOccupied: true
         clickable: true
         scrollable: true
     }
@@ -109,11 +111,12 @@ TestCase {
         compare(indicator.desktops.count, expected);
     }
 
-    // Fails if memory grew by more than allowedGrowthKiB after the first batch.
+    // Fails if memory stayed more than allowedGrowthKiB above the first batch.
     // (Strings stay short: qmlformat breaks long template strings.)
     function checkFlat(phase, samples) {
         const warm = samples[0];
-        const last = samples[samples.length - 1];
+        // The lowest of the last three: a leak raises them all, a brief spike only one.
+        const last = Math.min(...samples.slice(-3));
         const growth = last - warm;
         console.info(`result ${phase} warm=${warm} last=${last} growth=${growth}`);
         verify(growth <= allowedGrowthKiB, `${phase}: grew ${growth} KiB after warm-up`);
@@ -157,6 +160,7 @@ TestCase {
             for (let i = 0; i < 20; ++i) {
                 indicator.indicatorStyle = 1 - indicator.indicatorStyle;
                 indicator.circle = !indicator.circle;
+                indicator.markOccupied = !indicator.markOccupied;
                 indicator.clickable = !indicator.clickable;
                 indicator.scrollable = !indicator.scrollable;
                 waitForRendering(indicator);
@@ -177,6 +181,62 @@ TestCase {
             samples.push(sample("tooltips", batch * 100));
         }
         checkFlat("tooltips", samples);
+    }
+
+    // The dots' own animations: each switch here moves the pill between a
+    // desktop with a window, whose dot stretches again, and an empty one.
+    function test_5_dots() {
+        indicator.indicatorStyle = 1;
+        switchOnce(1);
+        tryVerify(() => indicator.occupiedIds.length === 1, 5000, "the test's own window");
+        const marked = findChild(findChild(indicator, "desktop-1"), "dot");
+        tryVerify(() => marked.height > marked.width);
+        const samples = [];
+        for (let batch = 1; batch <= 10; ++batch) {
+            for (let i = 0; i < 100; ++i) {
+                switchOnce(0);
+                wait(10); // cut some animations short, as quick switching does
+                switchOnce(1);
+            }
+            samples.push(sample("dots", batch * 200));
+        }
+        indicator.indicatorStyle = 0;
+        checkFlat("dots", samples);
+    }
+
+    Component {
+        id: windowComponent
+
+        Window {
+            width: 200
+            height: 100
+            visible: true
+        }
+    }
+
+    // Windows come and go on an otherwise empty desktop, so each one marks it
+    // and unmarks it again. The first hundred warm up.
+    function test_6_windows() {
+        indicator.indicatorStyle = 1;
+        switchOnce(1);
+        tryVerify(() => indicator.occupiedIds.length === 1, 5000, "the test's own window");
+        openAndClose(100);
+        const samples = [];
+        for (let batch = 1; batch <= 10; ++batch) {
+            openAndClose(50);
+            samples.push(sample("windows", batch * 50));
+        }
+        indicator.indicatorStyle = 0;
+        checkFlat("windows", samples);
+    }
+
+    function openAndClose(times) {
+        for (let i = 0; i < times; ++i) {
+            const probe = windowComponent.createObject(null);
+            tryVerify(() => indicator.occupiedIds.length === 2, 5000, "marked");
+            probe.destroy();
+            tryVerify(() => indicator.occupiedIds.length === 1, 5000, "unmarked");
+        }
     }
 
     // Moves the pointer between the first two desktops, `times` hovers in all.

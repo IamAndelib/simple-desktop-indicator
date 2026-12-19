@@ -25,6 +25,8 @@ Item {
     required property int indicatorStyle
     /** Numbers style: circle (true) or squircle (false) highlight. */
     required property bool circle
+    /** Whether to mark the other desktops that have windows. */
+    required property bool markOccupied
     /** Whether clicking a desktop switches to it. */
     required property bool clickable
     /** Whether scrolling over the widget switches desktops. */
@@ -32,6 +34,8 @@ Item {
 
     /** The desktops and the actions on them, for main.qml's menu and visibility. */
     readonly property DesktopState desktops: desktopState
+    /** The ids of the desktops that have windows; empty when they are not marked. */
+    readonly property list<string> occupiedIds: (occupied.item as OccupiedDesktops)?.ids ?? []
 
     implicitWidth: (view.item as Item)?.implicitWidth ?? 0
     implicitHeight: (view.item as Item)?.implicitHeight ?? 0
@@ -40,6 +44,16 @@ Item {
         id: desktopState
 
         screenName: indicator.screenName
+    }
+
+    // The windows are watched only while desktops are marked for them.
+    Loader {
+        id: occupied
+
+        objectName: "occupiedLoader"
+
+        active: indicator.markOccupied
+        sourceComponent: OccupiedDesktops {}
     }
 
     // Scrolling anywhere over the widget, as in Pager.
@@ -79,6 +93,7 @@ Item {
             currentIndex: desktopState.currentIndex
             names: desktopState.names
             ids: desktopState.ids
+            occupiedIds: indicator.occupiedIds
             vertical: indicator.vertical
             circle: indicator.circle
             clickable: indicator.clickable
@@ -94,6 +109,7 @@ Item {
             currentIndex: desktopState.currentIndex
             names: desktopState.names
             ids: desktopState.ids
+            occupiedIds: indicator.occupiedIds
             vertical: indicator.vertical
             clickable: indicator.clickable
             onActivated: index => desktopState.switchTo(index)

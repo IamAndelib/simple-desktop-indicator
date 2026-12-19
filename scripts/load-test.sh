@@ -4,8 +4,9 @@
 #
 # Load, leak and idle test (takes about 15 minutes):
 #  1. tests/load drives the real indicator in the nested KWin through 10,000
-#     switches, 500 add/remove cycles, 200 settings changes and 1,500 tooltip
-#     hovers, and fails if its memory keeps growing once warmed up;
+#     switches, 500 add/remove cycles, 200 settings changes, 1,500 tooltip
+#     hovers, 2,000 switches in the Dots style and 600 windows opened and
+#     closed, and fails if its memory keeps growing once warmed up;
 #  2. the widget then sits idle in plasmoidviewer for 30 seconds while its
 #     CPU time and memory are measured, and Pager the same way for comparison.
 # Logs go to build/load/.

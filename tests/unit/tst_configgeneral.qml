@@ -39,6 +39,7 @@ TestCase {
         const page = loader.item;
         page.cfg_indicatorStyle = 0;
         page.cfg_highlightShape = 0;
+        page.cfg_markDesktopsWithWindows = true;
         page.cfg_clickToSwitch = false;
         page.cfg_scrollToSwitch = true;
         page.cfg_showWithSingleDesktop = false;
@@ -59,6 +60,7 @@ TestCase {
         compare(control("numbersRadio").checked, true);
         compare(control("dotsRadio").checked, false);
         compare(control("circleRadio").checked, true);
+        compare(control("markCheck").checked, true);
         compare(control("clickCheck").checked, false);
         compare(control("scrollCheck").checked, true);
         compare(control("singleDesktopCheck").checked, false);
@@ -96,7 +98,15 @@ TestCase {
         compare(control("shapeNote").visible, true);
     }
 
+    function test_markingIsForBothStyles() {
+        compare(control("markCheck").enabled, true);
+        mouseClick(control("dotsRadio"));
+        compare(control("markCheck").enabled, true);
+    }
+
     function test_checkboxesStoreTheirSetting() {
+        mouseClick(control("markCheck"));
+        compare(loader.item.cfg_markDesktopsWithWindows, false);
         mouseClick(control("clickCheck"));
         compare(loader.item.cfg_clickToSwitch, true);
         mouseClick(control("scrollCheck"));

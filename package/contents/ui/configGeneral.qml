@@ -23,6 +23,7 @@ KCM.SimpleKCM {
     property int cfg_indicatorStyle
     /** 0: circle, 1: squircle. */
     property int cfg_highlightShape
+    property alias cfg_markDesktopsWithWindows: markCheck.checked
     property alias cfg_clickToSwitch: clickCheck.checked
     property alias cfg_scrollToSwitch: scrollCheck.checked
     property alias cfg_showWithSingleDesktop: singleDesktopCheck.checked
@@ -83,6 +84,15 @@ KCM.SimpleKCM {
             text: i18nc("@info", "Dots always show the current desktop as a pill.")
             textFormat: Text.PlainText
             font: Kirigami.Theme.smallFont
+        }
+
+        QQC2.CheckBox {
+            id: markCheck
+
+            objectName: "markCheck"
+            Kirigami.FormData.label: i18nc("@title:group prefix for checkbox",
+                                           "Desktops with windows:")
+            text: i18nc("@option:check", "Mark them")
         }
 
         Item {

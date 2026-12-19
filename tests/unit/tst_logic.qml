@@ -212,4 +212,36 @@ TestCase {
                                    IsOnAllVirtualDesktops: true
                                }, "d1", "a1"));
     }
+
+    // desktopsOfWindow(window, activity): the desktops a task row marks as having windows.
+
+    function test_desktopsOfWindow_theDesktopsItIsOn() {
+        compare(Logic.desktopsOfWindow(window({}), "a1"), ["d1"]);
+        compare(Logic.desktopsOfWindow(window({
+                                                  VirtualDesktops: ["d1", "d3"]
+                                              }), "a1"), ["d1", "d3"]);
+    }
+
+    function test_desktopsOfWindow_noneWhenOnAllDesktops() {
+        // It would mark every desktop, which says nothing.
+        compare(Logic.desktopsOfWindow(window({
+                                                  IsOnAllVirtualDesktops: true,
+                                                  VirtualDesktops: []
+                                              }), "a1"), []);
+        compare(Logic.desktopsOfWindow(window({
+                                                  IsOnAllVirtualDesktops: true
+                                              }), "a1"), []);
+    }
+
+    function test_desktopsOfWindow_noneWhenTheTooltipWouldNotListIt() {
+        compare(Logic.desktopsOfWindow(window({
+                                                  SkipPager: true
+                                              }), "a1"), []);
+        compare(Logic.desktopsOfWindow(window({
+                                                  Activities: ["a2"]
+                                              }), "a1"), []);
+        compare(Logic.desktopsOfWindow({
+                                           IsStartup: true
+                                       }, "a1"), []);
+    }
 }

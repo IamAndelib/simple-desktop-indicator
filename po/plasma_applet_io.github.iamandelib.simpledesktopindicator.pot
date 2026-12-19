@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Simple Desktop Indicator\n"
 "Report-Msgid-Bugs-To: https://github.com/IamAndelib/simple-desktop-indicator/"
 "issues\n"
-"POT-Creation-Date: 2026-12-17 22:15+0600\n"
+"POT-Creation-Date: 2026-12-17 23:13+0600\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,99 +24,109 @@ msgctxt "@title:group for configuration dialog page"
 msgid "General"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:37
+#: package/contents/ui/configGeneral.qml:38
 msgctxt "@title:group prefix for radio button group"
 msgid "Style:"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:39
+#: package/contents/ui/configGeneral.qml:40
 msgctxt "@option:radio indicator style"
 msgid "Numbers"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:48
+#: package/contents/ui/configGeneral.qml:49
 msgctxt "@option:radio indicator style"
 msgid "Dots"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:61
+#: package/contents/ui/configGeneral.qml:62
 msgctxt "@title:group prefix for radio button group"
 msgid "Highlight shape:"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:64
+#: package/contents/ui/configGeneral.qml:65
 msgctxt "@option:radio highlight shape"
 msgid "Circle"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:74
+#: package/contents/ui/configGeneral.qml:75
 msgctxt "@option:radio highlight shape"
 msgid "Squircle"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:83
+#: package/contents/ui/configGeneral.qml:84
 msgctxt "@info"
 msgid "Dots always show the current desktop as a pill."
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:97
+#: package/contents/ui/configGeneral.qml:94
+msgctxt "@title:group prefix for checkbox"
+msgid "Desktops with windows:"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:95
+msgctxt "@option:check"
+msgid "Mark them"
+msgstr ""
+
+#: package/contents/ui/configGeneral.qml:107
 msgctxt "@title:group prefix for checkbox"
 msgid "Clicking a desktop:"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:98
+#: package/contents/ui/configGeneral.qml:108
 msgctxt "@option:check"
 msgid "Switches to that desktop"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:105
+#: package/contents/ui/configGeneral.qml:115
 msgctxt "@title:group prefix for checkbox"
 msgid "Scrolling over it:"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:106
+#: package/contents/ui/configGeneral.qml:116
 msgctxt "@option:check"
 msgid "Switches desktops"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:114
+#: package/contents/ui/configGeneral.qml:124
 msgctxt "@title:group prefix for checkbox"
 msgid "With only one desktop:"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:115
+#: package/contents/ui/configGeneral.qml:125
 msgctxt "@option:check"
 msgid "Show the widget anyway"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:122
+#: package/contents/ui/configGeneral.qml:132
 msgctxt "@label"
 msgid "Wrap around:"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:125
+#: package/contents/ui/configGeneral.qml:135
 msgctxt "@action:button"
 msgid "Configure Virtual Desktops…"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:133
+#: package/contents/ui/configGeneral.qml:143
 msgctxt "@info"
 msgid ""
 "Scrolling past the last desktop follows the “Navigation wraps around” "
 "setting in System Settings."
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:145
+#: package/contents/ui/configGeneral.qml:155
 msgctxt "@label"
 msgid "Like the widget?"
 msgstr ""
 
-#: package/contents/ui/configGeneral.qml:146
+#: package/contents/ui/configGeneral.qml:156
 msgctxt "@action:button"
 msgid "Support it on Ko-fi"
 msgstr ""
 
-#: package/contents/ui/DesktopCell.qml:49
+#: package/contents/ui/DesktopCell.qml:51
 msgctxt "@info:tooltip %1 is the name of a virtual desktop or an activity"
 msgid "Switch to %1"
 msgstr ""

@@ -70,6 +70,7 @@ PlasmoidItem {
         vertical: root.vertical
         indicatorStyle: Plasmoid.configuration.indicatorStyle
         circle: Plasmoid.configuration.highlightShape === 0
+        markOccupied: Plasmoid.configuration.markDesktopsWithWindows
         clickable: Plasmoid.configuration.clickToSwitch
         scrollable: Plasmoid.configuration.scrollToSwitch
     }

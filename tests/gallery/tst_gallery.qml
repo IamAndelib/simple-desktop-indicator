@@ -78,6 +78,7 @@ TestCase {
             vertical: sample.vertical
             indicatorStyle: sample.look.style
             circle: sample.look.circle
+            markOccupied: true
             clickable: false
             scrollable: false
         }
@@ -147,6 +148,17 @@ TestCase {
         }
     }
 
+    Component {
+        id: windowComponent
+
+        Window {
+            title: "Probe"
+            width: 200
+            height: 100
+            visible: true
+        }
+    }
+
     function setDesktopCount(count) {
         while (desktops.count < count) {
             const before = desktops.count;
@@ -187,6 +199,13 @@ TestCase {
 
     function test_pictures(data) {
         setDesktopCount(data.count);
+        // Windows on the first desktop and the last but one, to show the marks.
+        for (const index of [0, Math.max(0, data.count - 2)]) {
+            desktops.switchTo(index);
+            tryCompare(desktops, "currentIndex", index);
+            const probe = createTemporaryObject(windowComponent, null);
+            tryVerify(() => probe.active, 5000);
+        }
         desktops.switchTo(data.current);
         tryCompare(desktops, "currentIndex", data.current);
         const scheme = dark ? "dark" : "light";

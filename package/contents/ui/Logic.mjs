@@ -139,6 +139,19 @@ export function windowListText(visible, minimized, i18ncp) {
 // KActivities' id for "on all activities".
 const ALL_ACTIVITIES = "00000000-0000-0000-0000-000000000000";
 
+// Whether pagers show this task at all in `activity`, on whichever desktop.
+function isShownInActivity(task, activity) {
+    if (task.IsWindow !== true || task.SkipPager === true) {
+        return false;
+    }
+    const activities = task.Activities ?? [];
+    return (
+        activities.length === 0 ||
+        activities.includes(ALL_ACTIVITIES) ||
+        activities.includes(activity)
+    );
+}
+
 /**
  * Whether Pager would list a task on a desktop, as its window filter decides.
  *
@@ -153,15 +166,22 @@ const ALL_ACTIVITIES = "00000000-0000-0000-0000-000000000000";
  * @returns {boolean} whether to list it
  */
 export function isListed(task, desktopId, activity) {
-    if (task.IsWindow !== true || task.SkipPager === true) {
-        return false;
-    }
     const onDesktop =
         task.IsOnAllVirtualDesktops === true || (task.VirtualDesktops ?? []).includes(desktopId);
-    const activities = task.Activities ?? [];
-    const inActivity =
-        activities.length === 0 ||
-        activities.includes(ALL_ACTIVITIES) ||
-        activities.includes(activity);
-    return onDesktop && inActivity;
+    return onDesktop && isShownInActivity(task, activity);
+}
+
+/**
+ * The desktops a task marks as having windows: those whose tooltip lists it.
+ * A window on all desktops marks none, as marking every desktop says nothing.
+ *
+ * @param {object} task      the task's roles, as for isListed()
+ * @param {string} activity  the current activity's id
+ * @returns {string[]} the desktops' ids
+ */
+export function desktopsOfWindow(task, activity) {
+    if (task.IsOnAllVirtualDesktops === true || !isShownInActivity(task, activity)) {
+        return [];
+    }
+    return [...(task.VirtualDesktops ?? [])];
 }

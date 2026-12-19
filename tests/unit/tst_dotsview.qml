@@ -290,4 +290,117 @@ TestCase {
         tryCompare(dot(view, 3), "width", Math.round(baseDot * 3.25));
         compare(widths.filter(width => width !== settled), []);
     }
+
+    function createMarkedView(properties) {
+        // Desktop 2 is current; 1, 2 and 4 have windows.
+        return createView(Object.assign({
+                                            ids: ["a", "b", "c", "d", "e"],
+                                            occupiedIds: ["a", "b", "d"]
+                                        }, properties));
+    }
+
+    function test_desktopsWithWindowsAreGreyPillsAcrossThePanel() {
+        const view = createMarkedView();
+        for (const [index, height] of [[0, 14], [1, baseDot], [2, 6], [3, 14], [4, 6]]) {
+            compare(dot(view, index).height, height, "desktop " + (index + 1));
+        }
+        compare(dot(view, 0).width, dot(view, 2).width, "as narrow as a dot");
+        compare(dot(view, 0).radius, 3);
+        verify(Qt.colorEqual(dot(view, 0).color, dot(view, 2).color), "as grey as the dots");
+    }
+
+    function test_marksLieAcrossVerticalPanels() {
+        const view = createMarkedView({
+                                          vertical: true,
+                                          width: 28,
+                                          height: 300
+                                      });
+        compare(dot(view, 0).width, 14);
+        compare(dot(view, 0).height, 6);
+    }
+
+    function test_marksFitThePanelAndDifferFromDots_data() {
+        return [
+                    {
+                        tag: "very thin",
+                        thickness: 8
+                    },
+                    {
+                        tag: "thin",
+                        thickness: 16
+                    },
+                    {
+                        tag: "thick",
+                        thickness: 80
+                    }
+                ];
+    }
+
+    function test_marksFitThePanelAndDifferFromDots(data) {
+        const view = createMarkedView({
+                                          height: data.thickness
+                                      });
+        verify(dot(view, 0).height >= dot(view, 2).height * 2, "clearly taller than a dot");
+        verify(dot(view, 0).height <= cell(view, 0).height, "inside its clickable area");
+    }
+
+    function test_aDotStretchesWhenAWindowOpensAndShrinksBack() {
+        const view = createMarkedView();
+        view.occupiedIds = ["a", "b", "c", "d"];
+        tryCompare(dot(view, 2), "height", 14);
+        view.occupiedIds = ["a", "b", "d"];
+        tryCompare(dot(view, 2), "height", 6);
+    }
+
+    function test_marksNeverChangeTheWidgetsLength_data() {
+        return [
+                    {
+                        tag: "horizontal",
+                        vertical: false,
+                        size: "implicitWidth"
+                    },
+                    {
+                        tag: "vertical",
+                        vertical: true,
+                        size: "implicitHeight"
+                    }
+                ];
+    }
+
+    function test_marksNeverChangeTheWidgetsLength(data) {
+        // Otherwise its neighbours on the panel would shift.
+        const view = createMarkedView(data.vertical ? {
+                                                          vertical: true,
+                                                          width: 28,
+                                                          height: 300
+                                                      } : {});
+        const settled = view[data.size];
+        const lengths = new Set();
+        const watch = () => {
+            for (let i = 0; i < 30; ++i) {
+                lengths.add(view[data.size]);
+                wait(10);
+            }
+        };
+        view.currentIndex = 2; // from a desktop with windows to an empty one
+        watch();
+        view.currentIndex = 3; // and on to one with windows
+        watch();
+        view.occupiedIds = ["a", "b", "c", "d", "e"];
+        watch();
+        view.occupiedIds = [];
+        watch();
+        compare([...lengths], [settled]);
+    }
+
+    function test_hoverTintsAMarkAndKeepsItsSize() {
+        const view = createMarkedView({
+                                          clickable: true
+                                      });
+        mouseMove(cell(view, 3));
+        tryVerify(() => isAccent(dot(view, 3).color));
+        compare(dot(view, 3).width, 6);
+        compare(dot(view, 3).height, 14);
+        mouseMove(view, -10, -10);
+    }
 }

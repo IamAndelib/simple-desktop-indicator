@@ -400,4 +400,104 @@ TestCase {
         testCase.accent = "#e93d58";
         tryCompare(highlight(view), "color", Qt.color("#e93d58"));
     }
+
+    function outline(view, index) {
+        return findChild(cell(view, index), "outline");
+    }
+
+    function createMarkedView(properties) {
+        // Desktop 2 is current; 1, 2 and 4 have windows.
+        return createView(Object.assign({
+                                            ids: ["a", "b", "c", "d", "e"],
+                                            occupiedIds: ["a", "b", "d"]
+                                        }, properties));
+    }
+
+    function test_desktopsWithWindowsAreOutlined() {
+        const view = createMarkedView();
+        for (const [index, opacity] of [[0, 1], [1, 0], [2, 0], [3, 1], [4, 0]]) {
+            compare(outline(view, index).opacity, opacity, "desktop " + (index + 1));
+        }
+        compare(outline(view, 0).color.a, 0);
+        verify(Qt.colorEqual(outline(view, 0).border.color, Qt.alpha(Kirigami.Theme.textColor,
+                                                                     0.5)));
+
+    }
+
+    function test_nothingIsOutlinedByDefault() {
+        const view = createView();
+        for (let i = 0; i < 5; ++i) {
+            compare(outline(view, i).opacity, 0);
+        }
+    }
+
+    function test_outlineHasTheHighlightsShapeAndSize_data() {
+        return [
+                    {
+                        tag: "circle",
+                        circle: true
+                    },
+                    {
+                        tag: "squircle",
+                        circle: false
+                    }
+                ];
+    }
+
+    function test_outlineHasTheHighlightsShapeAndSize(data) {
+        const view = createMarkedView({
+                                          circle: data.circle
+                                      });
+        compare(outline(view, 0).radius, highlight(view).radius);
+        compare(outline(view, 0).width, highlight(view).width);
+        compare(outline(view, 0).height, highlight(view).height);
+    }
+
+    function test_outlineGrowsWithThePanel() {
+        // What 44 px and 80 px panels give their widgets.
+        compare(outline(createMarkedView({
+                                             height: 28
+                                         }), 0).border.width, 1);
+        compare(outline(createMarkedView({
+                                             height: 64
+                                         }), 0).border.width, 2);
+    }
+
+    function test_outliningMovesNothing() {
+        const view = createMarkedView();
+        const width = view.implicitWidth;
+        view.occupiedIds = ["a", "b", "c", "d", "e"];
+        compare(view.implicitWidth, width);
+        tryCompare(outline(view, 2), "opacity", 1);
+        compare(view.implicitWidth, width);
+    }
+
+    function test_outlineStaysBehindWhenSwitchingAway() {
+        const view = createMarkedView();
+        view.currentIndex = 3;
+        tryCompare(outline(view, 1), "opacity", 1);
+        tryCompare(outline(view, 3), "opacity", 0);
+    }
+
+    function test_outlinesFollowTheirDesktopsWhenOneIsInserted() {
+        const view = createMarkedView();
+        view.ids = ["new", "a", "b", "c", "d"];
+        view.currentIndex = 2;
+        for (const [index, opacity] of [[0, 0], [1, 1], [2, 0], [3, 0], [4, 1]]) {
+            tryCompare(outline(view, index), "opacity", opacity);
+        }
+    }
+
+    function test_hoverTintsOnlyTheNumberOfAnOutlinedDesktop() {
+        const view = createMarkedView({
+                                          clickable: true
+                                      });
+        const border = outline(view, 3).border.color;
+        mouseMove(cell(view, 3));
+        tryVerify(() => Qt.colorEqual(findChild(cell(view, 3), "label").color,
+                                      Kirigami.Theme.highlightColor));
+        verify(Qt.colorEqual(outline(view, 3).border.color, border));
+        compare(outline(view, 3).opacity, 1);
+        mouseMove(view, -10, -10);
+    }
 }

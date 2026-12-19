@@ -7,7 +7,8 @@ pragma ComponentBehavior: Bound
 
 // The "Numbers" style: desktop numbers in a row (or a column on a vertical
 // panel), with the current one on an accent-coloured circle or squircle that
-// slides from desktop to desktop.
+// slides from desktop to desktop. Other desktops with windows are outlined in
+// the same shape.
 
 import QtQuick
 
@@ -23,6 +24,8 @@ Item {
     required property list<string> names
     /** Each desktop's id, for the window list in its tooltip; empty for none. */
     property list<string> ids: []
+    /** The ids of the desktops that have windows, to mark them; empty to mark none. */
+    property list<string> occupiedIds: []
     required property bool vertical
     /** true: circle highlight; false: squircle (rounded square). */
     required property bool circle
@@ -55,6 +58,9 @@ Item {
                                                  Kirigami.Theme.defaultFont.pixelSize, Math.round(
                                                      preferredCell * numberShare)))
 
+    // The highlight's corners, and the outlines': a circle, or a squircle.
+    readonly property real cornerRadius: circle ? cellSize / 2 : Math.round(cellSize * 0.3)
+
     implicitWidth: cells.implicitWidth
     implicitHeight: cells.implicitHeight
 
@@ -80,7 +86,7 @@ Item {
         y: cells.y + (target?.y ?? 0)
         width: target?.width ?? 0
         height: target?.height ?? 0
-        radius: view.circle ? height / 2 : Math.round(height * 0.3)
+        radius: view.cornerRadius
         color: Kirigami.Theme.highlightColor
 
         Behavior on x {
@@ -130,6 +136,7 @@ Item {
                 desktopId: view.ids[index] ?? ""
                 clickable: view.clickable
                 current: index === view.currentIndex
+                marked: !current && view.occupiedIds.includes(desktopId)
                 // Two-digit numbers widen the cell instead of shrinking.
                 width: Math.max(view.cellSize, label.implicitWidth + 2
                                 * Kirigami.Units.smallSpacing)
@@ -148,6 +155,25 @@ Item {
                 Component.onCompleted: {
                     if (current) {
                         view.moveHighlightTo(cell, false);
+                    }
+                }
+
+                Rectangle {
+                    objectName: "outline"
+                    anchors.fill: parent
+                    radius: view.cornerRadius
+                    color: "transparent"
+                    // As grey as the dots of the other style; 1 px on
+                    // Plasma's default panel, thicker on thick ones.
+                    border.color: Qt.alpha(Kirigami.Theme.textColor, 0.5)
+                    border.width: Math.max(1, Math.round(view.cellSize / 24))
+                    opacity: cell.marked ? 1 : 0
+
+                    Behavior on opacity {
+                        OpacityAnimator {
+                            duration: Kirigami.Units.longDuration
+                            easing.type: Easing.OutCubic
+                        }
                     }
                 }
 

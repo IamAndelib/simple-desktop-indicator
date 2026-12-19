@@ -7,6 +7,8 @@ pragma ComponentBehavior: Bound
 
 // The "Dots" style, after GNOME Shell's workspace indicator: one faint dot per
 // desktop, and the current desktop stretched into an accent-coloured pill.
+// Other desktops with windows are dots stretched across the panel instead, so
+// that marking them never changes the widget's length.
 // Proportions follow GNOME (js/ui/panel.js, WorkspaceDot); sizes follow the panel.
 
 import QtQuick
@@ -24,6 +26,8 @@ Item {
     required property list<string> names
     /** Each desktop's id, for the window list in its tooltip; empty for none. */
     property list<string> ids: []
+    /** The ids of the desktops that have windows, to mark them; empty to mark none. */
+    property list<string> occupiedIds: []
     required property bool vertical
     required property bool clickable
 
@@ -41,6 +45,10 @@ Item {
     // Each desktop's clickable area spans most of the panel's thickness.
     readonly property int cellDepth: Math.min(thickness, Math.max(Kirigami.Units.iconSizes.small,
                                                                   Math.round(thickness * 0.6)))
+
+    // How far a desktop with windows stretches across the panel: 14 px on
+    // Plasma's default one.
+    readonly property int markedDepth: Math.min(cellDepth, Math.round(baseDot * 1.75))
 
     implicitWidth: cells.implicitWidth
     implicitHeight: cells.implicitHeight
@@ -63,6 +71,7 @@ Item {
                 desktopId: view.ids[index] ?? ""
                 clickable: view.clickable
                 current: index === view.currentIndex
+                marked: !current && view.occupiedIds.includes(desktopId)
                 // The area grows with the dot, so neighbours slide aside as
                 // the pill stretches; the spacing lives inside each area.
                 width: view.vertical ? view.cellDepth : dot.width + Kirigami.Units.smallSpacing
@@ -74,7 +83,12 @@ Item {
                     id: dot
 
                     readonly property real length: cell.current ? view.pillLength : view.inactiveDot
-                    readonly property real depth: cell.current ? view.baseDot : view.inactiveDot
+                    readonly property real depth: {
+                        if (cell.current) {
+                            return view.baseDot;
+                        }
+                        return cell.marked ? view.markedDepth : view.inactiveDot;
+                    }
 
                     objectName: "dot"
                     anchors.centerIn: parent
@@ -82,7 +96,7 @@ Item {
                     height: view.vertical ? length : depth
                     radius: Math.min(width, height) / 2
                     // The current desktop's pill, and a dot under the pointer or with
-                    // keyboard focus, take the accent; a hovered dot stays dot-sized.
+                    // keyboard focus, take the accent; hovering changes no sizes.
                     color: cell.current || cell.showsHover ? Kirigami.Theme.highlightColor :
                                                              Qt.alpha(Kirigami.Theme.textColor, 0.5)
 

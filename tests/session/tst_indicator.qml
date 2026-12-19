@@ -31,6 +31,7 @@ TestCase {
             vertical: false
             indicatorStyle: 0
             circle: true
+            markOccupied: true
             clickable: false
             scrollable: true
         }

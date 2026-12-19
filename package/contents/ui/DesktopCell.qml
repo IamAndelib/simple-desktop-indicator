@@ -28,6 +28,8 @@ PlasmaCore.ToolTipArea {
     required property bool clickable
     /** Whether this is the current desktop. */
     required property bool current
+    /** Whether to mark this desktop as having windows; the current one has its own look. */
+    property bool marked: false
     /** The desktop's id; its windows are listed in the tooltip, as in Pager. */
     property string desktopId
 

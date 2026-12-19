@@ -33,6 +33,12 @@ desktop. Horizontal and vertical panels both work.
   <img alt="Numbers with a circle, numbers with a squircle, and dots, on horizontal and vertical panels" src="media/styles-light.png">
 </picture>
 
+### See which desktops are in use
+
+Other desktops with windows on them are marked: a thin outline in your chosen shape around the
+number, or a dot stretched into an upright pill. Minimized windows count; windows shown on all desktops
+don't. Turn it off with **Desktops with windows** in the settings.
+
 ### Switch by scrolling or clicking
 
 Scroll over the widget to move one desktop per notch (on by default). Turn on **Clicking a
@@ -105,6 +111,7 @@ Then add **Simple Desktop Indicator** to a panel.
 | --------------------- | ------------------------------- | ------- |
 | Style                 | Numbers, Dots                   | Numbers |
 | Highlight shape       | Circle, Squircle (numbers only) | Circle  |
+| Desktops with windows | Mark them                       | On      |
 | Clicking a desktop    | Switches to that desktop        | Off     |
 | Scrolling over it     | Switches desktops               | On      |
 | With only one desktop | Show the widget anyway          | Off     |

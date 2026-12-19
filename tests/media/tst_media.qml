@@ -91,6 +91,7 @@ TestCase {
             vertical: panel.vertical
             indicatorStyle: panel.style
             circle: panel.circle
+            markOccupied: true
             clickable: panel.clickable
             scrollable: true
         }
@@ -379,6 +380,7 @@ TestCase {
                 Component.onCompleted: setSource("../../package/contents/ui/configGeneral.qml", {
                                                      cfg_indicatorStyle: 0,
                                                      cfg_highlightShape: 0,
+                                                     cfg_markDesktopsWithWindows: true,
                                                      cfg_clickToSwitch: true,
                                                      cfg_scrollToSwitch: true,
                                                      cfg_showWithSingleDesktop: false
@@ -468,6 +470,8 @@ TestCase {
 
     // Five desktops, the second one current; done once, for the scenes that show desktops.
     property bool desktopsReady: false
+    // Held here, or it would be garbage collected, and closed, between two pictures.
+    property Window fourthDesktopsWindow: null
 
     function prepareDesktops() {
         if (desktopsReady) {
@@ -475,6 +479,13 @@ TestCase {
         }
         tryVerify(() => desktops.currentIndex >= 0, 5000, "the current desktop is known");
         setDesktopCount(5);
+        // The first desktop has this test's window; give the fourth one too.
+        switchTo(3);
+        fourthDesktopsWindow = windowComponent.createObject(null, {
+                                                                title: "Firefox"
+                                                            });
+        verify(fourthDesktopsWindow);
+        tryVerify(() => fourthDesktopsWindow.active, 5000, "it is open before leaving its desktop");
         switchTo(1);
         desktopsReady = true;
     }
